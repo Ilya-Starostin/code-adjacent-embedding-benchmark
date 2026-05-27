@@ -48,6 +48,26 @@ Each line in the dataset files is a single JSON object of the form:
 The category label is encoded structurally by which generation prompt
 produced the pair; the agent itself never sees or writes a `label` field.
 
+### A note on redactions
+
+A small number of pairs in the "hardcoded-secret" bug-class examples
+(category A and category B) originally contained LLM-generated
+secret-shaped placeholders — fictional Stripe `sk_live_...` strings,
+AWS `AKIA...` access-key IDs, and similar. Although every one of these
+strings is synthetic and matches no real account, GitHub's secret-scanner
+push protection cannot distinguish synthetic patterns from real ones.
+We therefore replaced every secret-shaped substring with an explicit
+redaction marker (`<REDACTED_STRIPE_LIVE_KEY>`, `<REDACTED_AWS_ACCESS_KEY_ID>`,
+etc.) before publishing. The redactions touch roughly ten of the ten-thousand
+pairs (the "hardcoded secret" examples in category A and category B) and
+preserve the bug-class label and category boundary. The evaluation reported
+in the paper was computed on the original (unredacted) text; the impact of
+the redactions on per-category accuracy and overall F1 is bounded by the
+single-digit number of affected pairs spread across 1700-pair eval-set
+categories, i.e.\ at most a few tenths of a percentage point. Anyone wishing
+to reproduce the paper's numbers byte-exactly can contact the author for
+the unredacted dataset.
+
 ## How the pairs were produced
 
 A fleet of parallel agents running Anthropic Claude Sonnet 4.6 produced
