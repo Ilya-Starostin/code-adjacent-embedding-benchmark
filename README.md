@@ -87,4 +87,4 @@ paper above.
 
 ## Contact
 
-Ilya Starostin · `ilyastarostind@gmail.com` · [ORCID 0009-0001-5686-0814](https://orcid.org/0009-0001-5686-0814)
+Ilya Starostin · [ORCID 0009-0001-5686-0814](https://orcid.org/0009-0001-5686-0814)
